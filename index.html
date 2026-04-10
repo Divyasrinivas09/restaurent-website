@@ -1,0 +1,477 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#BA7517;--gold-light:#FAC775;--gold-dark:#633806;--dark:#1a1208;--cream:#FAEEDA}
+body{font-family:var(--font-sans);background:#0d0d0d;color:#f5f0e8;overflow-x:hidden}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* NAV */
+nav{background:rgba(13,13,13,0.97);border-bottom:0.5px solid #BA7517;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+.logo{font-size:20px;font-weight:500;color:#FAC775;letter-spacing:2px}
+.logo span{color:#f5f0e8}
+.nav-links{display:flex;gap:8px}
+.nav-btn{background:none;border:none;color:#D3D1C7;font-size:13px;padding:8px 14px;cursor:pointer;border-radius:6px;transition:all 0.2s}
+.nav-btn:hover,.nav-btn.active{background:#BA7517;color:#1a1208;font-weight:500}
+
+/* PAGES */
+.page{display:none;min-height:600px}
+.page.active{display:block}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#1a0f02 0%,#0d0d0d 60%);padding:4rem 2rem 3rem;text-align:center;border-bottom:0.5px solid #2a1f08}
+.hero-badge{display:inline-block;background:#2a1f08;border:0.5px solid #BA7517;color:#FAC775;font-size:11px;letter-spacing:3px;padding:6px 16px;border-radius:20px;margin-bottom:1.5rem;text-transform:uppercase}
+.hero h1{font-size:42px;font-weight:500;color:#f5f0e8;line-height:1.2;margin-bottom:1rem}
+.hero h1 em{color:#FAC775;font-style:normal}
+.hero p{font-size:15px;color:#888780;max-width:500px;margin:0 auto 2rem;line-height:1.7}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-gold{background:#BA7517;color:#1a1208;border:none;padding:12px 28px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.btn-gold:hover{background:#FAC775}
+.btn-outline{background:none;border:0.5px solid #BA7517;color:#FAC775;padding:12px 28px;border-radius:8px;font-size:14px;cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{background:#2a1f08}
+
+/* 3D CARDS — perspective tilt on hover */
+.card-3d{transition:transform 0.3s,box-shadow 0.3s;transform-style:preserve-3d;border-radius:12px;cursor:pointer}
+.card-3d:hover{transform:perspective(600px) rotateX(-4deg) rotateY(4deg) translateY(-6px)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;padding:2rem;background:#111;border-bottom:0.5px solid #2a1f08}
+.stat{text-align:center;padding:1rem;background:#1a1208;border-radius:8px;border:0.5px solid #2a1f08}
+.stat-n{font-size:26px;font-weight:500;color:#FAC775}
+.stat-l{font-size:12px;color:#888780;margin-top:4px}
+
+/* MENU */
+.section-head{padding:2rem 2rem 1rem;border-bottom:0.5px solid #2a1f08}
+.section-head h2{font-size:22px;font-weight:500;color:#f5f0e8}
+.section-head p{font-size:13px;color:#888780;margin-top:4px}
+.filter-bar{display:flex;gap:8px;padding:1rem 2rem;flex-wrap:wrap;background:#0d0d0d;border-bottom:0.5px solid #1a1208}
+.filter-btn{background:#1a1208;border:0.5px solid #2a1f08;color:#888780;padding:6px 16px;border-radius:20px;font-size:12px;cursor:pointer;transition:all 0.2s}
+.filter-btn.active,.filter-btn:hover{background:#BA7517;color:#1a1208;border-color:#BA7517;font-weight:500}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:1.5rem 2rem}
+.food-card{background:#1a1208;border:0.5px solid #2a1f08;border-radius:12px;overflow:hidden;transition:transform 0.3s,border-color 0.2s}
+.food-card:hover{transform:perspective(600px) rotateX(-3deg) rotateY(3deg) translateY(-4px);border-color:#BA7517}
+.food-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:56px;background:#111}
+.food-body{padding:12px}
+.food-name{font-size:15px;font-weight:500;color:#f5f0e8;margin-bottom:4px}
+.food-desc{font-size:12px;color:#888780;line-height:1.5;margin-bottom:8px}
+.food-meta{display:flex;align-items:center;justify-content:space-between}
+.food-price{font-size:16px;font-weight:500;color:#FAC775}
+.food-rating{font-size:11px;color:#BA7517;background:#2a1f08;padding:3px 8px;border-radius:10px}
+.food-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:10px;background:#111;color:#888780;padding:2px 8px;border-radius:10px;border:0.5px solid #2a1f08}
+.tag.veg{color:#3B6D11;background:#EAF3DE;border-color:#97C459}
+.tag.spicy{color:#993C1D;background:#FAECE7;border-color:#F0997B}
+.tag.popular{color:#633806;background:#FAC775;border-color:#BA7517}
+
+/* BOOKING */
+.booking-hero{background:#1a0f02;padding:2.5rem 2rem;text-align:center;border-bottom:0.5px solid #2a1f08}
+.booking-hero h2{font-size:26px;font-weight:500;color:#f5f0e8;margin-bottom:6px}
+.booking-hero p{font-size:13px;color:#888780}
+.booking-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:500px}
+@media(max-width:640px){.booking-wrap{grid-template-columns:1fr}}
+.booking-form{padding:2rem;border-right:0.5px solid #2a1f08}
+.booking-info{padding:2rem;background:#111}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:12px;color:#888780;margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:#111;border:0.5px solid #2a1f08;border-radius:8px;color:#f5f0e8;padding:10px 14px;font-size:14px;font-family:inherit;outline:none;transition:border-color 0.2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#BA7517}
+.form-group select option{background:#111;color:#f5f0e8}
+.table-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:1rem 0}
+.table-item{border:0.5px solid #2a1f08;border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;transition:all 0.2s;background:#1a1208}
+.table-item.selected{border-color:#BA7517;background:#2a1f08}
+.table-item.occupied{opacity:0.4;cursor:not-allowed;background:#111}
+.table-icon{font-size:20px;display:block;margin-bottom:4px}
+.table-num{font-size:11px;color:#888780}
+.table-cap{font-size:10px;color:#BA7517}
+.info-card{background:#1a1208;border:0.5px solid #2a1f08;border-radius:10px;padding:1rem;margin-bottom:1rem}
+.info-card h4{font-size:13px;font-weight:500;color:#FAC775;margin-bottom:8px}
+.info-row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:0.5px solid #111}
+.info-row:last-child{border:none}
+.info-row span:first-child{color:#888780}
+.info-row span:last-child{color:#f5f0e8}
+.success-msg{display:none;background:#1a2d11;border:0.5px solid #3B6D11;border-radius:10px;padding:1.5rem;text-align:center;margin-top:1rem}
+.success-msg h3{color:#97C459;font-size:16px;margin-bottom:8px}
+.success-msg p{font-size:13px;color:#639922}
+
+/* ABOUT */
+.about-hero{background:#1a0f02;padding:3rem 2rem;text-align:center;border-bottom:0.5px solid #2a1f08}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding:2rem}
+.about-card{background:#1a1208;border:0.5px solid #2a1f08;border-radius:12px;padding:1.5rem;transition:border-color 0.2s}
+.about-card:hover{border-color:#BA7517}
+.about-icon{font-size:28px;margin-bottom:12px}
+.about-card h3{font-size:15px;font-weight:500;color:#FAC775;margin-bottom:8px}
+.about-card p{font-size:12px;color:#888780;line-height:1.6}
+
+/* CHATBOT */
+.chat-fab{background:#BA7517;border:none;width:52px;height:52px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0}
+.chat-fab:hover{background:#FAC775}
+.chat-fab svg{width:22px;height:22px;fill:#1a1208}
+.chat-panel{background:#111;border:0.5px solid #2a1f08;border-radius:12px;overflow:hidden;margin-top:1rem}
+.chat-header{background:#1a1208;border-bottom:0.5px solid #2a1f08;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.chat-avatar{width:32px;height:32px;border-radius:50%;background:#BA7517;display:flex;align-items:center;justify-content:center;font-size:14px;color:#1a1208;font-weight:500}
+.chat-title{font-size:14px;font-weight:500;color:#f5f0e8}
+.chat-sub{font-size:11px;color:#3B6D11}
+.chat-msgs{height:280px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:80%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.5}
+.msg.bot{background:#1a1208;color:#f5f0e8;border-bottom-left-radius:4px;align-self:flex-start;border:0.5px solid #2a1f08}
+.msg.user{background:#BA7517;color:#1a1208;border-bottom-right-radius:4px;align-self:flex-end;font-weight:500}
+.quick-btns{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:0.5px solid #1a1208}
+.quick-btn{background:#1a1208;border:0.5px solid #2a1f08;color:#FAC775;font-size:11px;padding:5px 12px;border-radius:14px;cursor:pointer;transition:all 0.2s}
+.quick-btn:hover{background:#2a1f08;border-color:#BA7517}
+.chat-input-row{display:flex;gap:8px;padding:10px 12px;border-top:0.5px solid #2a1f08;background:#1a1208}
+.chat-input{flex:1;background:#111;border:0.5px solid #2a1f08;border-radius:8px;color:#f5f0e8;padding:8px 12px;font-size:13px;font-family:inherit;outline:none}
+.chat-input:focus{border-color:#BA7517}
+.chat-send{background:#BA7517;border:none;border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#1a1208;font-size:16px;font-weight:500}
+.chat-send:hover{background:#FAC775}
+
+/* FOOTER */
+footer{background:#0d0d0d;border-top:0.5px solid #2a1f08;padding:2rem;text-align:center}
+footer p{font-size:12px;color:#888780}
+footer .logo{font-size:18px;margin-bottom:8px}
+
+/* CHAT CONTAINER in page */
+.chat-section{padding:2rem;background:#0d0d0d}
+.chat-row{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+
+</style>
+
+<h2 class="sr-only">Saffron House restaurant website with menu, table booking, and chatbot</h2>
+
+<nav>
+  <div class="logo">SAFFRON <span>HOUSE</span></div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" onclick="showPage('menu')">Menu</button>
+    <button class="nav-btn" onclick="showPage('booking')">Reserve</button>
+    <button class="nav-btn" onclick="showPage('about')">About</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">Est. 2010 · Kurnool, Andhra Pradesh</div>
+    <h1>Where Every Meal is a<br><em>Masterpiece</em></h1>
+    <p>Authentic flavors, premium ingredients, and an unforgettable dining experience crafted with passion.</p>
+    <div class="hero-actions">
+      <button class="btn-gold" onclick="showPage('menu')">Explore Menu</button>
+      <button class="btn-outline" onclick="showPage('booking')">Book a Table</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">15+</div><div class="stat-l">Years of taste</div></div>
+    <div class="stat"><div class="stat-n">120</div><div class="stat-l">Seats available</div></div>
+    <div class="stat"><div class="stat-n">60+</div><div class="stat-l">Dishes on menu</div></div>
+    <div class="stat"><div class="stat-n">4.8★</div><div class="stat-l">Guest rating</div></div>
+  </div>
+
+  <div class="section-head"><h2>Today's highlights</h2><p>Chef's handpicked recommendations</p></div>
+  <div class="menu-grid" id="highlight-grid"></div>
+
+  <div class="chat-section">
+    <div class="chat-row">
+      <button class="chat-fab" onclick="toggleChat()">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      </button>
+      <div><div style="font-size:15px;font-weight:500;color:#f5f0e8">Chat with us</div><div style="font-size:12px;color:#888780">Ask anything about Saffron House</div></div>
+    </div>
+    <div class="chat-panel" id="chatbot" style="display:none">
+      <div class="chat-header">
+        <div class="chat-avatar">S</div>
+        <div><div class="chat-title">Saffron Bot</div><div class="chat-sub">Online now</div></div>
+      </div>
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <div class="quick-btns">
+        <button class="quick-btn" onclick="quickAsk('What are your timings?')">Timings</button>
+        <button class="quick-btn" onclick="quickAsk('Do you have veg options?')">Veg options</button>
+        <button class="quick-btn" onclick="quickAsk('How to book a table?')">Book table</button>
+        <button class="quick-btn" onclick="quickAsk('What cuisines do you serve?')">Cuisines</button>
+        <button class="quick-btn" onclick="quickAsk('Do you offer home delivery?')">Delivery</button>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" onclick="sendChat()">&#10148;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="page" id="page-menu">
+  <div class="section-head"><h2>Our menu</h2><p>Fresh, authentic, made to order — every single time</p></div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterMenu('all',this)">All items</button>
+    <button class="filter-btn" onclick="filterMenu('starter',this)">Starters</button>
+    <button class="filter-btn" onclick="filterMenu('biryani',this)">Biryani</button>
+    <button class="filter-btn" onclick="filterMenu('curry',this)">Curries</button>
+    <button class="filter-btn" onclick="filterMenu('bread',this)">Breads</button>
+    <button class="filter-btn" onclick="filterMenu('dessert',this)">Desserts</button>
+    <button class="filter-btn" onclick="filterMenu('drinks',this)">Drinks</button>
+  </div>
+  <div class="menu-grid" id="menu-grid"></div>
+</div>
+
+<!-- BOOKING -->
+<div class="page" id="page-booking">
+  <div class="booking-hero">
+    <h2>Reserve your table</h2>
+    <p>Book online in seconds — we'll confirm within 15 minutes</p>
+  </div>
+  <div class="booking-wrap">
+    <div class="booking-form">
+      <div class="form-group">
+        <label>Full name</label>
+        <input type="text" id="b-name" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Phone number</label>
+        <input type="tel" id="b-phone" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="b-date">
+      </div>
+      <div class="form-group">
+        <label>Time slot</label>
+        <select id="b-time">
+          <option value="">Select time</option>
+          <option>12:00 PM – 1:00 PM</option>
+          <option>1:00 PM – 2:00 PM</option>
+          <option>7:00 PM – 8:00 PM</option>
+          <option>8:00 PM – 9:00 PM</option>
+          <option>9:00 PM – 10:00 PM</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Guests</label>
+        <select id="b-guests">
+          <option>1 guest</option>
+          <option>2 guests</option>
+          <option>3 guests</option>
+          <option>4 guests</option>
+          <option>5–6 guests</option>
+          <option>7–8 guests</option>
+          <option>Large party (9+)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Select table</label>
+        <div class="table-grid" id="table-grid"></div>
+      </div>
+      <div class="form-group">
+        <label>Special requests</label>
+        <textarea id="b-note" rows="3" placeholder="Dietary needs, celebrations, seating preference..."></textarea>
+      </div>
+      <button class="btn-gold" style="width:100%;padding:14px" onclick="bookTable()">Confirm reservation</button>
+      <div class="success-msg" id="success-msg">
+        <h3>Booking confirmed!</h3>
+        <p id="success-detail">We'll call you to confirm.</p>
+      </div>
+    </div>
+    <div class="booking-info">
+      <div class="info-card">
+        <h4>Opening hours</h4>
+        <div class="info-row"><span>Mon – Fri</span><span>12 PM – 11 PM</span></div>
+        <div class="info-row"><span>Sat – Sun</span><span>11 AM – 11 PM</span></div>
+        <div class="info-row"><span>Holidays</span><span>12 PM – 10 PM</span></div>
+      </div>
+      <div class="info-card">
+        <h4>Location & contact</h4>
+        <div class="info-row"><span>Address</span><span style="text-align:right;font-size:11px">MG Road, Kurnool, AP 518001</span></div>
+        <div class="info-row"><span>Phone</span><span>+91 98765 43210</span></div>
+        <div class="info-row"><span>Email</span><span style="font-size:11px">hello@saffronhouse.in</span></div>
+      </div>
+      <div class="info-card">
+        <h4>Reservation policy</h4>
+        <div class="info-row"><span>Hold time</span><span>15 minutes</span></div>
+        <div class="info-row"><span>Cancellation</span><span>2 hrs before</span></div>
+        <div class="info-row"><span>Deposit</span><span>No deposit needed</span></div>
+      </div>
+      <div class="info-card">
+        <h4>Amenities</h4>
+        <div class="info-row"><span>AC dining hall</span><span style="color:#3B6D11">Available</span></div>
+        <div class="info-row"><span>Private dining</span><span style="color:#3B6D11">Available</span></div>
+        <div class="info-row"><span>Valet parking</span><span style="color:#3B6D11">Available</span></div>
+        <div class="info-row"><span>Live music (Fri-Sat)</span><span style="color:#3B6D11">Available</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="hero-badge">Our story</div>
+    <h2 style="font-size:26px;font-weight:500;color:#f5f0e8;margin:12px 0 8px">Saffron House — <em style="color:#FAC775;font-style:normal">Taste of Andhra</em></h2>
+    <p style="font-size:14px;color:#888780;max-width:480px;margin:0 auto;line-height:1.7">Founded in 2010, we bring the rich culinary heritage of Andhra Pradesh to every plate — bold spices, fresh produce, and recipes passed down through generations.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card"><div class="about-icon">👨‍🍳</div><h3>Master chefs</h3><p>Our team of 8 experienced chefs bring authentic regional expertise from across Andhra and Telangana.</p></div>
+    <div class="about-card"><div class="about-icon">🌿</div><h3>Fresh ingredients</h3><p>We source vegetables, spices, and meats daily from local farms and trusted suppliers for peak freshness.</p></div>
+    <div class="about-card"><div class="about-icon">🏆</div><h3>Award winning</h3><p>Winner of "Best Traditional Restaurant – Kurnool" for 4 consecutive years (2020–2024).</p></div>
+    <div class="about-card"><div class="about-icon">♻️</div><h3>Sustainable dining</h3><p>Zero plastic, composting kitchen waste, and energy-efficient cooking — good food, good conscience.</p></div>
+    <div class="about-card"><div class="about-icon">🎉</div><h3>Events & catering</h3><p>We host birthdays, corporate lunches, weddings, and provide catering services across Kurnool.</p></div>
+    <div class="about-card"><div class="about-icon">📍</div><h3>Find us</h3><p>MG Road, Kurnool, Andhra Pradesh 518001. Free valet parking. Open all days of the week.</p></div>
+  </div>
+</div>
+
+<footer>
+  <div class="logo">SAFFRON <span>HOUSE</span></div>
+  <p>MG Road, Kurnool, AP · +91 98765 43210 · hello@saffronhouse.in</p>
+  <p style="margin-top:8px">© 2025 Saffron House. All rights reserved.</p>
+</footer>
+
+<script>
+const allFood=[
+  {name:"Chicken 65",cat:"starter",emoji:"🍗",price:249,desc:"Crispy Andhra-style fried chicken with curry leaves, red chillies, and tangy yogurt marinade. Deep fried to golden perfection.",rating:"4.9",tags:["spicy","popular"]},
+  {name:"Veg spring rolls",cat:"starter",emoji:"🥢",price:179,desc:"Crunchy golden rolls stuffed with seasoned vegetables, served with sweet chilli dip.",rating:"4.6",tags:["veg"]},
+  {name:"Mutton seekh kebab",cat:"starter",emoji:"🍢",price:349,desc:"Juicy minced mutton skewers with aromatic spices, grilled on charcoal, served with mint chutney.",rating:"4.8",tags:["spicy","popular"]},
+  {name:"Paneer tikka",cat:"starter",emoji:"🧀",price:269,desc:"Marinated cottage cheese cubes grilled in tandoor with capsicum and onions, smoky and delicious.",rating:"4.7",tags:["veg","popular"]},
+  {name:"Prawn ghee roast",cat:"starter",emoji:"🦐",price:399,desc:"Coastal specialty — prawns roasted in ghee with Mangalorean masala, ultra rich and fragrant.",rating:"4.9",tags:["spicy"]},
+  {name:"Hyderabadi dum biryani",cat:"biryani",emoji:"🍛",price:349,desc:"Slow-cooked basmati rice layered with saffron, tender mutton, caramelised onions, dum style. The crown jewel of our kitchen.",rating:"5.0",tags:["popular","spicy"]},
+  {name:"Chicken biryani",cat:"biryani",emoji:"🍚",price:299,desc:"Aromatic long-grain rice cooked with marinated chicken, whole spices, and fragrant herbs.",rating:"4.9",tags:["popular","spicy"]},
+  {name:"Veg biryani",cat:"biryani",emoji:"🌾",price:229,desc:"Fragrant basmati with seasonal vegetables, caramelized onions, saffron milk and whole garam masala.",rating:"4.7",tags:["veg"]},
+  {name:"Prawns biryani",cat:"biryani",emoji:"🦐",price:399,desc:"Juicy tiger prawns slow-cooked with aged basmati, coastal spices and a generous swirl of ghee.",rating:"4.8",tags:["spicy","popular"]},
+  {name:"Andhra mutton curry",cat:"curry",emoji:"🥘",price:379,desc:"Fiery red Andhra curry with bone-in mutton, red chillies, tamarind, and fresh ground masala. Pairs perfectly with rice or roti.",rating:"4.9",tags:["spicy","popular"]},
+  {name:"Palak paneer",cat:"curry",emoji:"🟢",price:259,desc:"Creamy spinach gravy with soft cottage cheese cubes, ginger, garlic, and aromatic spices.",rating:"4.6",tags:["veg"]},
+  {name:"Dal tadka",cat:"curry",emoji:"🫕",price:199,desc:"Yellow lentils tempered with cumin, garlic, dried red chillies, and a knob of fresh butter.",rating:"4.7",tags:["veg","popular"]},
+  {name:"Butter chicken",cat:"curry",emoji:"🍲",price:329,desc:"Tender chicken pieces in a rich, creamy tomato-based sauce with kashmiri chilli and fenugreek.",rating:"4.8",tags:["popular"]},
+  {name:"Fish curry",cat:"curry",emoji:"🐟",price:359,desc:"Coastal Andhra style fish curry with tangy tamarind, raw mango, and freshly ground coconut masala.",rating:"4.8",tags:["spicy"]},
+  {name:"Garlic naan",cat:"bread",emoji:"🫓",price:59,desc:"Soft tandoor-baked flatbread brushed with garlic butter and fresh coriander. Perfectly pillowy.",rating:"4.8",tags:["veg","popular"]},
+  {name:"Rumali roti",cat:"bread",emoji:"🧆",price:39,desc:"Tissue-thin handkerchief bread cooked on an inverted tawa, soft and delicate.",rating:"4.6",tags:["veg"]},
+  {name:"Tandoori paratha",cat:"bread",emoji:"🥙",price:49,desc:"Whole-wheat layered flatbread from the tandoor, served with white butter and pickle.",rating:"4.7",tags:["veg"]},
+  {name:"Gulab jamun",cat:"dessert",emoji:"🟤",price:99,desc:"Soft milk-solid dumplings soaked in rose-cardamom sugar syrup. Served warm with vanilla ice cream.",rating:"4.9",tags:["veg","popular"]},
+  {name:"Double ka meetha",cat:"dessert",emoji:"🍞",price:119,desc:"Hyderabadi bread pudding with fried bread soaked in saffron milk, topped with dried fruits and nuts.",rating:"4.8",tags:["veg","popular"]},
+  {name:"Ice cream sundae",cat:"dessert",emoji:"🍨",price:149,desc:"3 scoops of premium ice cream with hot chocolate fudge, whipped cream, and roasted almonds.",rating:"4.7",tags:["veg"]},
+  {name:"Mango lassi",cat:"drinks",emoji:"🥭",price:99,desc:"Thick, creamy yogurt blended with fresh Alphonso mango pulp, a hint of cardamom and sugar.",rating:"4.9",tags:["veg","popular"]},
+  {name:"Fresh lime soda",cat:"drinks",emoji:"🍋",price:69,desc:"Freshly squeezed lime, cold soda, mint leaves, salt or sugar — refreshing and zesty.",rating:"4.7",tags:["veg"]},
+  {name:"Filter coffee",cat:"drinks",emoji:"☕",price:59,desc:"South Indian decoction coffee with frothy hot milk. The perfect end to a good meal.",rating:"4.8",tags:["veg","popular"]},
+];
+
+const highlights=[0,5,10,17,21];
+
+function foodCard(f){
+  return `<div class="food-card card-3d" data-cat="${f.cat}">
+    <div class="food-img">${f.emoji}</div>
+    <div class="food-body">
+      <div class="food-name">${f.name}</div>
+      <div class="food-desc">${f.desc}</div>
+      <div class="food-meta">
+        <div class="food-price">₹${f.price}</div>
+        <div class="food-rating">★ ${f.rating}</div>
+      </div>
+      <div class="food-tags">${f.tags.map(t=>`<span class="tag ${t}">${t}</span>`).join('')}</div>
+    </div>
+  </div>`;
+}
+
+document.getElementById('highlight-grid').innerHTML=highlights.map(i=>foodCard(allFood[i])).join('');
+document.getElementById('menu-grid').innerHTML=allFood.map(foodCard).join('');
+
+function filterMenu(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#menu-grid .food-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'block':'none';
+  });
+}
+
+const tables=[
+  {n:'T1',cap:'2',occ:false},{n:'T2',cap:'2',occ:true},{n:'T3',cap:'4',occ:false},{n:'T4',cap:'4',occ:false},
+  {n:'T5',cap:'4',occ:true},{n:'T6',cap:'6',occ:false},{n:'T7',cap:'6',occ:false},{n:'T8',cap:'8',occ:true},
+];
+let selTable='';
+document.getElementById('table-grid').innerHTML=tables.map(t=>
+  `<div class="table-item${t.occ?' occupied':''}" onclick="selT(this,'${t.n}','${t.occ}')">
+    <span class="table-icon">${t.occ?'🔴':'🟢'}</span>
+    <div class="table-num">${t.n}</div>
+    <div class="table-cap">${t.cap} seats</div>
+  </div>`
+).join('');
+
+function selT(el,n,occ){
+  if(occ==='true')return;
+  document.querySelectorAll('.table-item').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  selTable=n;
+}
+
+function bookTable(){
+  const nm=document.getElementById('b-name').value.trim();
+  const ph=document.getElementById('b-phone').value.trim();
+  const dt=document.getElementById('b-date').value;
+  const tm=document.getElementById('b-time').value;
+  if(!nm||!ph||!dt||!tm||!selTable){
+    alert('Please fill in all fields and select a table.');return;
+  }
+  const sm=document.getElementById('success-msg');
+  sm.style.display='block';
+  document.getElementById('success-detail').textContent=`${nm}, ${selTable} is reserved for ${tm} on ${dt}. Confirmation SMS sent to ${ph}.`;
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+let chatOpen=false;
+function toggleChat(){chatOpen=!chatOpen;document.getElementById('chatbot').style.display=chatOpen?'block':'none';if(chatOpen&&!document.getElementById('chatMsgs').children.length)addMsg('bot','Hello! I\'m Saffron Bot. How can I help you today? Ask me about our menu, timings, reservations, or anything else!');}
+
+const chatKB={
+  'timing':'We are open Mon–Fri: 12 PM – 11 PM, and Sat–Sun: 11 AM – 11 PM.',
+  'hour':'We are open Mon–Fri: 12 PM – 11 PM, and Sat–Sun: 11 AM – 11 PM.',
+  'veg':'Yes! We have a wide variety — Paneer Tikka, Palak Paneer, Veg Biryani, Dal Tadka, Veg Spring Rolls, and more. All marked with a "veg" tag on our menu.',
+  'book':'Click the "Reserve" button in the navigation to book a table. You can choose your date, time, number of guests, and even pick a specific table!',
+  'reserv':'Head to the Reserve page from the top menu. Fill in your details, choose a time slot and table, and you\'re done!',
+  'cuisin':'We specialise in authentic Andhra Pradesh cuisine — biryanis, spicy curries, tandoor items, and South Indian desserts and drinks.',
+  'deliv':'Currently we do not offer home delivery. We\'re a dine-in restaurant. For takeaways, please call us at +91 98765 43210.',
+  'park':'Yes! Free valet parking is available for all guests at our MG Road location.',
+  'price':'Our menu starts from ₹39 for breads and goes up to ₹399 for premium dishes like Prawns Biryani. Very affordable!',
+  'location':'We are located at MG Road, Kurnool, Andhra Pradesh 518001. Easy to find — near the city centre.',
+  'contact':'Call us at +91 98765 43210 or email hello@saffronhouse.in.',
+  'biryani':'Our Hyderabadi Dum Biryani is the most popular! Rated 5.0 stars. We also serve Chicken, Veg, and Prawn Biryani.',
+  'spicy':'Andhra food is known for its bold heat! Our curries and starters are spicy. If you prefer milder food, just let your waiter know.',
+  'event':'Yes! We cater weddings, corporate events, and birthday parties. Contact us at +91 98765 43210 to discuss arrangements.',
+  'private':'We have a private dining room for groups of 8–20. Please call ahead to reserve it.',
+  'wifi':'Yes, free Wi-Fi is available for all dine-in guests.',
+  'cancel':'Reservations can be cancelled up to 2 hours before your booking time. No deposit required.',
+};
+
+function addMsg(type,text){
+  const d=document.getElementById('chatMsgs');
+  const m=document.createElement('div');
+  m.className='msg '+type;
+  m.textContent=text;
+  d.appendChild(m);
+  d.scrollTop=d.scrollHeight;
+}
+
+function botReply(q){
+  const lq=q.toLowerCase();
+  let ans='I\'m not sure about that yet. For detailed queries, please call us at +91 98765 43210 or email hello@saffronhouse.in. We\'re happy to help!';
+  for(const k in chatKB){if(lq.includes(k)){ans=chatKB[k];break;}}
+  setTimeout(()=>addMsg('bot',ans),600);
+}
+
+function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const q=inp.value.trim();
+  if(!q)return;
+  addMsg('user',q);
+  inp.value='';
+  botReply(q);
+}
+
+function quickAsk(q){
+  if(!chatOpen)toggleChat();
+  addMsg('user',q);
+  botReply(q);
+}
+
+const today=new Date().toISOString().split('T')[0];
+document.getElementById('b-date').min=today;
+document.getElementById('b-date').value=today;
+</script>
